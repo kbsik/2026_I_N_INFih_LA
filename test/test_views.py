@@ -15,7 +15,10 @@ class FlaskrTestCase(unittest.TestCase):
 
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
-        self.assertEqual(b'{ "imie":"Jakub", "msg":"Hello World!"}', rv.data)
+        self.assertEqual(
+            b'{"imie": "Jakub", "msg": "Hello World!"}',
+            rv.data
+        )
 
     def test_msg_with_xml_output(self):
         rv = self.app.get('/?output=xml')
@@ -28,6 +31,6 @@ class FlaskrTestCase(unittest.TestCase):
     def test_custom_name(self):
         rv = self.app.get('/?name=apolonia&output=json')
         self.assertEqual(
-            b'{ "imie":"apolonia", "msg":"Hello World!"}',
+            b'{"imie": "apolonia", "msg": "Hello World!"}',
             rv.data
         )
